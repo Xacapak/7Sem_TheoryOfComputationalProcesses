@@ -83,8 +83,8 @@ public class PetriNet {
             Map<String, Integer> oPlaceWeights = countWeights(oPlace);
 
             System.out.println();
-            System.out.printf("I(%s) = %s", place, formatWithWeights(iPlaceWeights));
-            System.out.printf(" O(%s) = %s", place, formatWithWeights(oPlaceWeights));
+            System.out.printf("O(%s) = %s", place, formatWithWeights(iPlaceWeights));
+            System.out.printf(" I(%s) = %s", place, formatWithWeights(oPlaceWeights));
         }
     }
 
@@ -128,14 +128,15 @@ public class PetriNet {
 
     private String formatWithWeights(Map<String, Integer> map){
         if (map.isEmpty()){
-            return "0";
+            return "Ø";
         }
         List<String> parts = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : map.entrySet()){
             if (entry.getValue() == 1){
                 parts.add(entry.getKey());
             } else {
-                parts.add(entry.getKey() + " (вес: " + entry.getValue() + ")");
+//                parts.add(entry.getKey() + " (вес: " + entry.getValue() + ")");
+                parts.add(entry.getKey() + ", " + entry.getKey());
             }
         }
         return "{" + String.join(", ", parts) + "}";

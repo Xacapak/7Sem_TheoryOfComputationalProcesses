@@ -52,9 +52,14 @@ public class Main {
                 case 2 -> {
                     System.out.println("\nВычисления в отдельном потоке");
 
+                    ApplicationWindow.showGUI();
+
+
                 }
                 case 3 -> {
                     System.out.println("\nНесколько потоков");
+
+                    ApplicationWindowMultipleStreams.showGUI();
                 }
                 case 4 -> {
                     System.out.println("\nOpenMP");
